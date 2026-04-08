@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "SmartText AI Browser Ext",
+  "version": "1.0",
+  "description": "Clean, format, and enhance text directly in your browser. Seamlessly integrates with Coursera.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SmartText AI"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.coursera.org/*", "*://coursera.org/*"],
+      "js": ["utils.js", "content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "clipboardWrite",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.coursera.org/*"
+  ]
+}
